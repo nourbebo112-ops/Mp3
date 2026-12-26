@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسالة لـ جنى ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #4b152a, #12070d 72%);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #fff;
+      padding: 20px;
+    }
+
+    /* شاشة الباسورد */
+    .lock-card {
+      max-width: 400px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .lock-card h2 { margin: 0 0 8px; font-size: 1.45rem; }
+    .lock-card p { margin: 0 0 18px; color: #ffd9e3; font-size: 0.95rem; }
+    .pass-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(0,0,0,0.3);
+      color: #fff;
+      font-size: 1.05rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .pass-error {
+      min-height: 22px;
+      color: #ff9cb5;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    /* شاشة الظرف */
+    .envelope-wrap {
+      display: none;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .envelope-wrap.show { display: block; }
+    .envelope {
+      position: relative;
+      width: 280px;
+      height: 180px;
+      margin: 0 auto 18px;
+      background: #8f2247;
+      border-radius: 14px;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 50%, #a92b56 50%),
+                  linear-gradient(225deg, transparent 50%, #7c1b3c 50%);
+    }
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #b83260;
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      transform-origin: top;
+      transition: transform 0.7s ease;
+      z-index: 2;
+    }
+    .envelope.open .flap { transform: rotateX(180deg); }
+    .seal {
+      position: relative;
+      z-index: 3;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #ff4d79;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin: 63px auto 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    }
+    .tap-hint { color: #ffd9e3; font-size: 1rem; }
+
+    /* كارت الرسالة */
+    .letter-card {
+      display: none;
+      max-width: 580px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 26px 22px 30px;
+      box-shadow: 0 26px 70px rgba(0,0,0,0.55);
+      animation: fadeUp 0.65s ease;
+    }
+    .letter-card.show { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header-title { text-align: center; margin: 0 0 14px; font-size: 1.55rem; color: #fff; }
+    .counter {
+      text-align: center;
+      background: rgba(255, 77, 121, 0.18);
+      border: 1px solid rgba(255, 77, 121, 0.42);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+      color: #ffe3ea;
+    }
+
+    /* معرض الصور */
+    .gallery {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1d0c14;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .gallery img { width: 100%; height: 360px; object-fit: cover; display: block; }
+    .caption {
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      color: #ffd9e3;
+      background: rgba(0,0,0,0.35);
+      text-align: center;
+    }
+    .gallery-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(0,0,0,0.22);
+    }
+
+    /* مكان ملف الصوت */
+    .media-box {
+      margin-bottom: 20px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    audio {
+      margin-top: 5px;
+      accent-color: #ff4d79;
+    }
+
+    .lines { display: grid; gap: 10px; margin-bottom: 15px; }
+    .line {
+      background: rgba(255,255,255,0.05);
+      border-right: 3px solid #ff4d79;
+      padding: 11px 14px;
+      border-radius: 12px;
+      line-height: 1.75;
+      font-size: 0.98rem;
+      color: #fff3f7;
+    }
+
+    .actions { display: flex; justify-content: center; margin-top: 15px; }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-main { background: #ff4d79; color: #fff; }
+    .btn-nav { background: rgba(255,255,255,0.14); color: #fff; padding: 8px 14px; font-size: 0.88rem; }
+
+    .finale {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,77,121,0.28), rgba(143,34,71,0.35));
+      border: 1px solid rgba(255, 166, 189, 0.45);
+      text-align: center;
+      line-height: 1.9;
+    }
+    .finale.show { display: block; }
+    .finale .dua { color: #ffe6ed; font-size: 1rem; }
+    .finale .last { margin-top: 10px; font-size: 1.08rem; font-weight: 700; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <section class="lock-card" id="lockCard">
+    <h2>الرسالة مقفولة 🔒</h2>
+    <p>اكتبي الباسورد يا جنى عشان تفتحي الظرف</p>
+    <input class="pass-input" id="passInput" type="password" placeholder="اكتبي الباسورد هنا..." />
+    <div class="pass-error" id="passError"></div>
+    <button class="btn-main" onclick="checkPass()">دخول ❤️</button>
+  </section>
+
+  <div class="envelope-wrap" id="envelopeWrap" onclick="openEnvelope()">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="seal">❤️</div>
+    </div>
+    <div class="tap-hint">دوس هنا عشان تفتح الرسالة يا جنى</div>
+  </div>
+
+  <main class="letter-card" id="letterCard">
+    <h1 class="header-title">إلى جنى ❤️</h1>
+    <div class="counter" id="daysCounter">بقالنا مع بعض...</div>
+
+    <section class="gallery">
+      <img id="photoEl" src="photo1.jpg" alt="ذكرى جنى" onerror="this.style.opacity='0.35'" />
+      <div class="caption" id="captionEl">وجودك في بالي في كل وقت</div>
+      <div class="gallery-controls">
+        <button class="btn-nav" onclick="prevPhoto()">السابق</button>
+        <button class="btn-nav" onclick="nextPhoto()">التالي</button>
+      </div>
+    </section>
+
+    <!-- مكان الأغنية كملف صوتي -->
+    <section class="media-box">
+      <h3 style="font-size: 0.95rem; color: #ffd6e0; margin: 0 0 10px;">أغنيتنا المفضلة ❤️</h3>
+      <audio controls style="width: 100%;">
+        <source src="song.mp3" type="audio/mpeg">
+        متصفحك مش بيدعم تشغيل الصوت.
+      </audio>
+    </section>
+
+    <section class="lines">
+      <div class="line">اول مره اتكلمنا مكنتش اعرف انك هتبقي يومي كلو♥️</div>
+      <div class="line">ضحكتك بتصلح اي يوم وحش♥️</div>
+      <div class="line">انتي اول حد عايز احكيله يومي بيمر ب اي ومخنوق من اي وزعلان من اي♥️</div>
+      <div class="line">معاكي بحس اني في بيتي ومش محتاج لحد♥️</div>
+      <div class="line">خناقتنا بتخلص واحنا لا♥️</div>
+      <div class="line">لسه بفرح لما اسمك يظهرلي صدفه ع موبايلي♥️</div>
+      <div class="line">عايز اعمل معاكي ذكريات اكتر ونحكيها انا وانتي ل عيالنا♥️</div>
+      <div class="line">انتي بقيتي كل حاجه في حياتي❤️</div>
+      <div class="line">بقيت عايز اعمل كل حاجه عشان أفرحك وأبسطك❤️</div>
+      <div class="line">لو رجع بيا الزمن الف مره هختارك برضو❤️</div>
+    </section>
+
+    <div class="actions">
+      <button class="btn-main" onclick="toggleFinale()">افتح الدعاء والختام ❤️</button>
+    </div>
+
+    <div class="finale" id="finaleBox">
+      <div class="dua">
+        ربنا يخليكي ليا وميحرمنيش منك أبدا ولا من هبلك ولا عبطك ربنا يفرحك ديما ويجعلني سبب لفرحتك ديما وانبساطك ربنا ينجحك ديما وتبقي في امتياز ديما وتفرحيني ب النتيجه يارب يارب تحققي كل الي بتحلمي بيه وبتتمنيه يارب ويهديكي ويعدي مشاكلنا ع خير ويجمعني بيكي في الحلال❤️
+      </div>
+      <div class="last">لو الزمن رجع هختارك انتي يا جنى من بين كل النجوم هختارك انتي♥️</div>
+    </div>
+  </main>
+
+  <script>
+    const SECRET_CODE = "1982026";
+
+    function checkPass() {
+      const val = document.getElementById("passInput").value.trim();
+      const err = document.getElementById("passError");
+      if (val === SECRET_CODE) {
+        err.textContent = "";
+        document.getElementById("lockCard").style.display = "none";
+        document.getElementById("envelopeWrap").classList.add("show");
+      } else {
+        err.textContent = "الباسورد غلط، جربي تاني ❤️";
+      }
+    }
+
+    const startDate = new Date("2026-08-19T00:00:00");
+    const diffDays = Math.max(0, Math.floor((Date.now() - startDate.getTime()) / 86400000));
+    document.getElementById("daysCounter").textContent = "بقالنا " + diffDays + " يوم مع بعض يا جنى ❤️";
+
+    const photos = [
+      { src: "photo1.jpg", caption: "وجودك في بالي في كل وقت" },
+      { src: "photo2.jpg", caption: "الحُبّ هُوَ أَن تَبقَى القُلُوبُ عَلَى العَهدِ حَتَّى وَإِن كَثُرَت المَشَاكِلُ" }
+    ];
+    let idx = 0;
+
+    function renderPhoto() {
+      document.getElementById("photoEl").src = photos[idx].src;
+      document.getElementById("captionEl").textContent = photos[idx].caption;
+    }
+    function nextPhoto() { idx = (idx + 1) % photos.length; renderPhoto(); }
+    function prevPhoto() { idx = (idx - 1 + photos.length) % photos.length; renderPhoto(); }
+
+    function openEnvelope() {
+      document.getElementById("envelope").classList.add("open");
+      setTimeout(() => {
+        document.getElementById("envelopeWrap").classList.remove("show");
+        document.getElementById("letterCard").classList.add("show");
+      }, 620);
+    }
+
+    function toggleFinale() {
+      document.getElementById("finaleBox").classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
